@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #09663f;
+    --secondary: #8EB69B;
+    --dark: #051F20;
+    --dark-secondary: #0B2B26;
+    --accent: #163832;
+    --light: #DAF1DE;
+  }
+}
+
+@layer utilities {
+  .bg-primary { background-color: var(--primary); }
+  .bg-secondary { background-color: var(--secondary); }
+  .bg-dark { background-color: var(--dark); }
+
+  .text-primary { color: var(--primary); }
+  .text-secondary { color: var(--secondary); }
+  .text-light { color: var(--light); }
+
+  .border-primary { border-color: var(--primary); }
+
+  .from-primary { --tw-gradient-from: var(--primary); }
+  .from-secondary { --tw-gradient-from: var(--secondary); }
+  .from-dark { --tw-gradient-from: var(--dark); }
+
+  .to-primary { --tw-gradient-to: var(--primary); }
+  .to-secondary { --tw-gradient-to: var(--secondary); }
+  .to-dark { --tw-gradient-to: var(--dark); }
+
+  .via-primary { --tw-gradient-via: var(--primary); }
+  .via-secondary { --tw-gradient-via: var(--secondary); }
+}
