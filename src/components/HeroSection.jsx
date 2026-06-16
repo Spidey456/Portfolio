@@ -8,7 +8,7 @@ const HeroSection = () => {
     <section className="relative w-full" data-aos="zoom-in-up">
       <div className="absolute top-0 inset-x-0 h-64 flex items-start">
         <div className="h-24 w-2/3 bg-linear-to-br from-[#051F20] blur-2xl invisible opacity-40"></div>
-        <div className="h-20 w-3/5 bg-linear-to-r from-[#235347] opacity-40 blur-2xl"></div>
+        <div className="h-20 w-3/5 bg-linear-to-r from-[#00b52d] opacity-40 blur-2xl"></div>
       </div>
 
       <div className="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-5xl lg:max-w-7xl mx-auto relative">
@@ -35,20 +35,20 @@ const HeroSection = () => {
             {/* Download CV Button */}
             <div className="flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0">
               <button
-                className="border border-[#09663f] px-6 md:px-7 py-3 rounded-full relative group
+                className="border border-[#039f00] px-6 md:px-7 py-3 rounded-full relative group
 sm:w-max flex justify-center"
               >
                 <div className="hover:scale-105 transition-all ease-in-out flex justify-center items-center relative">
-                  <Download size={26} className="text-[#09663f]" />
+                  <Download size={26} className="text-[#039f00]" />
 
                   <a
                     href="/Luis_Saravia.pdf"
                     download="Luis_Saravia.pdf"
-                    className="pl-2 text-primary"
+                    className="pl-2 text-[#039f00]"
                   >
                     Download Resume
                   </a>
-                </div>
+                </div> 
               </button>
             </div>
 
@@ -60,7 +60,7 @@ sm:w-max flex justify-center"
                 rel="noopener noreferrer"
                 className="text-white hover:text-primary transition-all duration-300 hover:scale-110"
               >
-                <FaLinkedin size={35}  className="text-[#09663f]"/>
+                <FaLinkedin size={35}  className="text-[#039f00]"/>
               </a>
 
               <a
@@ -69,7 +69,7 @@ sm:w-max flex justify-center"
                 rel="noopener noreferrer"
                 className="text-white hover:text-primary transition-all duration-300 hover:scale-110"
               >
-                <FaGithub size={35} className="text-[#09663f]" />
+                <FaGithub size={35} className="text-[#039f00]" />
               </a>
             </div>
           </div>
@@ -80,7 +80,7 @@ sm:w-max flex justify-center"
               <div
                 className="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0
   h-[calc(80%+20px)] bg-linear-to-tr opacity-25
-  from-[#051F20] to-[#235347] blur-2xl"
+  from-[#2ec400] to-[#1ecb00] blur-2xl"
               ></div>
 
               <div
