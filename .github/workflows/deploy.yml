@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+        env:
+          BASE_PATH: /Portfolio/
 
       - name: Publish dist/ to the gh-pages branch
         working-directory: dist

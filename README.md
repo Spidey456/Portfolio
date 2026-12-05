@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173/Portfolio/
+Then open http://localhost:5173/
 
 ## Add or edit a project
 
