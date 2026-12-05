@@ -1,7 +1,7 @@
 import React from 'react';
 import { Download } from 'lucide-react';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
-import hero from '../assets/hero.png';
+import hero from '../assets/hero.webp';
 
 const HeroSection = () => {
   return (
@@ -42,7 +42,7 @@ sm:w-max flex justify-center"
                   <Download size={26} className="text-[#039f00]" />
 
                   <a
-                    href="/Luis_Saravia.pdf"
+                    href={`${import.meta.env.BASE_URL}Luis_Saravia.pdf`}
                     download="Luis_Saravia.pdf"
                     className="pl-2 text-[#039f00]"
                   >

@@ -36,8 +36,8 @@ const Contact = () => {
       id: 5,
       icon: FaGithub,
       title: 'GitHub',
-      value: 'github.com/LuisSaravia',
-      link: 'https://www.github.com/LuisSaravia'
+      value: 'github.com/Spidey456',
+      link: 'https://github.com/Spidey456'
  
     }
   ];

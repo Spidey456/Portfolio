@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --animate-gallery-fade: gallery-fade 200ms ease-out;
+
+  @keyframes gallery-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* Keep the page from scrolling (or shifting sideways) while the project gallery is open */
+html { scrollbar-gutter: stable; }
+body:has(dialog[open]) { overflow: hidden; }
+
 @layer base {
   :root {
     --primary: #09663f;
