@@ -2,7 +2,7 @@
 
 Personal portfolio of Luis Saravia, built with React, Vite and Tailwind CSS.
 
-**Live site:** https://spidey456.github.io/Portfolio/
+**Live site:** https://luis-saravia.vercel.app
 
 ## Run it locally
 
@@ -22,6 +22,10 @@ card's strip and in the gallery.
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and
-publishes it to the `gh-pages` branch. GitHub Pages serves that branch, so the live
-site updates a minute or two after each push.
+Production runs on Vercel (project `luis-saravia`), which is connected to this
+repository: every push to `main` deploys https://luis-saravia.vercel.app, and pushes
+to other branches get their own preview URL.
+
+A copy is also published to GitHub Pages at https://spidey456.github.io/Portfolio/
+by `.github/workflows/deploy.yml`, which builds with `BASE_PATH=/Portfolio/` and
+pushes the result to the `gh-pages` branch.
