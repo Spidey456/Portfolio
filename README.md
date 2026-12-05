@@ -26,6 +26,8 @@ Production runs on Vercel (project `luis-saravia`), which is connected to this
 repository: every push to `main` deploys https://luis-saravia.vercel.app, and pushes
 to other branches get their own preview URL.
 
-A copy is also published to GitHub Pages at https://spidey456.github.io/Portfolio/
-by `.github/workflows/deploy.yml`, which builds with `BASE_PATH=/Portfolio/` and
-pushes the result to the `gh-pages` branch.
+The old GitHub Pages address (https://spidey456.github.io/Portfolio/) only redirects
+to the Vercel site; the `gh-pages` branch holds that redirect page.
+
+The image shown when the link is shared on social media is `public/og-image.jpg`
+(1200×630), set in the `og:image` tags of `index.html`.
