@@ -17,8 +17,8 @@ Then open http://localhost:5173/
 
 Projects are listed in `src/data/projects.js`. To add one, put its images in
 `src/assets/projects/<project-name>/`, import them in that file and add an entry.
-The first image of each project is used as the card cover; the rest appear in the
-card's strip and in the gallery.
+Each card shows only the first image (the cover) and the project name; clicking it
+opens a window with the description, technologies, links and every image or video.
 
 ## Deploy
 
