@@ -17,8 +17,15 @@ Then open http://localhost:5173/
 
 Projects are listed in `src/data/projects.js`. To add one, put its images in
 `src/assets/projects/<project-name>/`, import them in that file and add an entry.
-Each card shows only the first image (the cover) and the project name; clicking it
-opens a window with the description, technologies, links and every image or video.
+Projects appear as glass tiles in a bento grid, in the order of that file, followed by
+a "More on GitHub" tile. Each tile shows only the first image (the cover) and the
+project name; clicking it opens a window with the description, technologies, links and
+every image or video. Set `tile: 'wide'` (two columns) or `tile: 'tall'` (two rows on
+large screens) to change a tile's shape, and `coverPosition` to choose which part of the
+cover stays visible when the tile crops it.
+
+The glass turns solid for visitors whose system asks for less transparency (on Windows:
+Settings → Accessibility → Visual effects → Transparency effects).
 
 ## Deploy
 
