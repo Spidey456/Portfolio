@@ -25,7 +25,7 @@ const tileClass =
 // The tile's button or link stretches over the whole tile (its ::after), so the tile is one
 // big target while the name stays a real heading.
 const stretchedTarget =
-  'after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#12c155]';
+  'after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-mint';
 
 const ProjectTile = ({ project, onOpen }) => {
   const cover = project.media[0];
@@ -46,7 +46,7 @@ const ProjectTile = ({ project, onOpen }) => {
 
       <div className="flex items-center justify-between gap-4 px-3 pt-3.5 pb-2">
         <h3
-          className={`leading-snug font-semibold tracking-tight text-[#F0FAF2] ${
+          className={`leading-snug font-semibold tracking-tight text-mist ${
             project.tile === 'wide' ? 'text-xl lg:text-2xl' : 'text-xl'
           }`}
         >
@@ -62,7 +62,7 @@ const ProjectTile = ({ project, onOpen }) => {
 
         <span
           aria-hidden="true"
-          className="grid size-9 shrink-0 place-items-center rounded-full border border-mint/15 bg-mint/6 text-mint transition-colors duration-300 group-hover:border-transparent group-hover:bg-[#12c155] group-hover:text-[#02140d] group-has-[:focus-visible]:border-transparent group-has-[:focus-visible]:bg-[#12c155] group-has-[:focus-visible]:text-[#02140d]"
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-mint/15 bg-mint/6 text-mint transition-colors duration-300 group-hover:border-transparent group-hover:bg-mint group-hover:text-pine group-has-[:focus-visible]:border-transparent group-has-[:focus-visible]:bg-mint group-has-[:focus-visible]:text-pine"
         >
           <Plus size={18} strokeWidth={2.25} />
         </span>
@@ -75,21 +75,21 @@ const GitHubTile = () => (
   <li data-tile="github" className={`${tileClass} justify-between gap-10 p-6 md:col-span-2 lg:col-span-1`}>
     <span
       aria-hidden="true"
-      className="grid size-12 place-items-center rounded-2xl border border-mint/15 bg-mint/6 text-[#F0FAF2]"
+      className="grid size-12 place-items-center rounded-2xl border border-mint/15 bg-mint/6 text-mist"
     >
       <FaGithub size={26} />
     </span>
 
     <div>
-      <h3 className="text-xl leading-snug font-semibold tracking-tight text-[#F0FAF2]">
+      <h3 className="text-xl leading-snug font-semibold tracking-tight text-mist">
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={stretchedTarget}>
           More on GitHub
         </a>
       </h3>
-      <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-relaxed text-[#b9d3c2]">
+      <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-relaxed text-fog">
         Code for these projects and my other repositories.
       </p>
-      <p className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#12c155] transition-colors duration-300 group-hover:text-[#5fe08f]">
+      <p className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-mint underline decoration-mint/35 underline-offset-4 transition-colors duration-300 group-hover:decoration-mint">
         github.com/Spidey456
         <ArrowUpRight size={16} aria-hidden="true" />
       </p>
@@ -101,18 +101,11 @@ const Projects = () => {
   const [openProject, setOpenProject] = useState(null);
 
   return (
-    <section className="relative isolate overflow-hidden py-30" id="projects">
-      {/* The light the glass tiles sit on */}
-      <div aria-hidden="true" className="project-mesh pointer-events-none absolute inset-0 -z-10" />
+    <section id="projects" className="scroll-mt-6 px-4 py-20 sm:px-6 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="section-title">Projects</h2>
 
-      <div className="container mx-auto max-w-7xl px-4">
-        {/* Section Title */}
-        <div className="mb-12 text-center">
-          <h2 className="text-4xl font-extrabold text-white md:text-5xl">Projects</h2>
-          <div className="mx-auto mt-2 h-1 w-28 rounded-2xl bg-primary"></div>
-        </div>
-
-        <ul className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {projects.map((project) => (
             <ProjectTile key={project.id} project={project} onOpen={() => setOpenProject(project)} />
           ))}

@@ -1,215 +1,81 @@
-import React from 'react';
-import { Briefcase, Calendar, Building2, Terminal, Cpu, Layers, Layout } from 'lucide-react';
+import { Atom, Briefcase, GraduationCap, Layers, Layout, Terminal } from 'lucide-react';
 
-const Experience = () => {
-  const Skills = [
-    {
-      id: 1,
-      name: 'HTML & CSS',
-      width: '95%',
-      icon: Layout
-    },
-    {
-      id: 2,
-      name: 'React js',
-      width: '98%',
-      icon: Cpu
-    },
-    {
-      id: 3,
-      name: 'JavaScript',
-      width: '98%',
-      icon: Terminal
-    },
-    {
-      id: 4,
-      name: 'Figma',
-      width: '91%',
-      icon: Layers
-    },
-  ];
+const SKILLS = [
+  { name: 'HTML & CSS', level: 95, icon: Layout },
+  { name: 'React', level: 98, icon: Atom },
+  { name: 'JavaScript', level: 98, icon: Terminal },
+  { name: 'Figma', level: 91, icon: Layers },
+];
 
-  const Experiences = [
-    {
-      id: 1,
-      role: 'Education - Keiser University',
-      company: 'Bachelors Degree in Software Engineering',
-      date: 'May 2025'
-    },
-    {
-      id: 2,
-      role: 'Experience',
-      company: 'Building Web & Mobile Apps',
-      date: 'Node.js · React'
-    },
-  ];
+const EXPERIENCE = [
+  {
+    kind: 'Education',
+    title: "Bachelor's degree in Software Engineering",
+    detail: 'Keiser University, May 2025',
+    icon: GraduationCap,
+  },
+  {
+    kind: 'Experience',
+    title: 'Building web and mobile apps',
+    detail: 'Node.js and React',
+    icon: Briefcase,
+  },
+];
 
+const iconChip = 'grid shrink-0 place-items-center bg-mint/8 text-mist ring-1 ring-mint/12';
+
+// One glass sheet, divided in two: skills on one side, education and experience on the other
+const Skills = () => {
   return (
-    <section
-      className="text-white py-50 relative overflow-hidden"
-      id="skills"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-16 relative z-10">
-        <div className="grid md:grid-cols-2 gap-16 items-start">
+    <section id="skills" className="scroll-mt-6 px-4 py-20 sm:px-6 lg:py-28">
+      <div className="glass-smoke mx-auto grid max-w-7xl rounded-[2rem] md:grid-cols-2">
+        <div className="p-7 sm:p-10 lg:p-14">
+          <h2 className="section-title">Technical skills</h2>
 
-          {/* Skills */}
-          <div data-aos="fade-right">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-12">
-              Technical <span className="text-primary">Skills</span>
-            </h2>
-
-            <div className="space-y-8">
-              {Skills.map((skill) => {
-                const SkillIcon = skill.icon;
-
-                return (
-                  <div key={skill.id} className="group">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-3">
-
-                        <div
-                          className="
-                            p-2
-                            bg-[#0B2B26]
-                            rounded-lg
-                            border border-[#163832]
-                            group-hover:bg-primary
-                            transition-colors
-                            duration-300
-                          "
-                        >
-                          <SkillIcon
-                            size={20}
-                            className="text-[#ffffff] group-hover:text-[#DAF1DE]"
-                          />
-                        </div>
-
-                        <span className="font-medium tracking-wide text-[#DAF1DE]">
-                          {skill.name}
-                        </span>
-                      </div>
-
-                      <span className="text-[#ffffff] font-bold">
-                        {skill.width}
-                      </span>
-                    </div>
-
-                    <div className="h-2 w-full bg-[#0B2B26] rounded-full p-0.5">
-                      <div
-                        className="
-                          h-full
-                          rounded-full
-                          bg-linear-to-r
-                          from-primary
-                          to-[#039130]
-                          shadow-[0_0_10px_#235347]
-                        "
-                        style={{ width: skill.width }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Experience */}
-          <div data-aos="fade-left">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-12">
-               <span className="text-primary">Experience</span>
-            </h2>
-
-            <div className="space-y-6">
-              {Experiences.map((exp) => (
-                <div
-                  key={exp.id}
-                  className="
-                    group
-                    relative
-                    p-6
-                    rounded-2xl
-                    bg-[#0B2B26]
-                    border border-[#163832]
-                    hover:border-[#8EB69B]/50
-                    transition-all
-                    duration-300
-                  "
-                >
-                  <div className="flex gap-4">
-
-                    <div className="shrink-0 mt-1">
-                      <div
-                        className="
-                          p-3
-                          bg-[#051F20]
-                          rounded-xl
-                          border
-                          border-[#163832]
-                          group-hover:border-primary
-                          transition-colors
-                        "
-                      >
-                        <Briefcase
-                          className="text-[#8EB69B]"
-                          size={24}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grow">
-                      <h3
-                        className="
-                          text-xl
-                          font-bold
-                          text-[#DAF1DE]
-                          group-hover:text-[#8EB69B]
-                          transition-colors
-                        "
-                      >
-                        {exp.role}
-                      </h3>
-
-                      <div
-                        className="
-                          flex
-                          flex-col
-                          sm:flex-row
-                          sm:items-center
-                          gap-2
-                          sm:gap-4
-                          mt-2
-                          text-sm
-                          text-[#8EB69B]
-                        "
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <Building2
-                            size={14}
-                            className="text-primary"
-                          />
-                          {exp.company}
-                        </span>
-
-                        <span className="flex items-center gap-1.5">
-                          {/* <Calendar
-                            size={14}
-                            className="text-primary"
-                          /> */}
-                          {exp.date}
-                        </span>
-                      </div>
-                    </div>
-
-                  </div>
+          <ul className="mt-10 space-y-7">
+            {SKILLS.map(({ name, level, icon: Icon }) => (
+              <li key={name}>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="flex items-center gap-3 text-[1.0625rem] font-medium text-mist">
+                    <span className={`${iconChip} size-10 rounded-xl`}>
+                      <Icon size={18} aria-hidden="true" />
+                    </span>
+                    {name}
+                  </span>
+                  <span className="text-fog tabular-nums">{level}%</span>
                 </div>
-              ))}
-            </div>
-          </div>
+                <div aria-hidden="true" className="mt-3 h-1.5 rounded-full bg-mint/10">
+                  <div
+                    className="h-full rounded-full bg-linear-to-r from-leaf to-mint shadow-[0_0_14px_rgb(18_193_85/0.45)]"
+                    style={{ width: `${level}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
+        <div className="border-t border-mint/10 p-7 sm:p-10 md:border-t-0 md:border-l lg:p-14">
+          <h2 className="section-title">Experience</h2>
+
+          <ul className="mt-10 space-y-4">
+            {EXPERIENCE.map(({ kind, title, detail, icon: Icon }) => (
+              <li key={kind} className="flex gap-4 rounded-[1.25rem] bg-mint/5 p-5 ring-1 ring-mint/10 sm:p-6">
+                <span className={`${iconChip} size-11 rounded-full`}>
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm text-fog">{kind}</p>
+                  <h3 className="mt-1 text-lg leading-snug font-semibold text-mist">{title}</h3>
+                  <p className="mt-1 text-fog">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
   );
 };
 
-export default Experience;
+export default Skills;

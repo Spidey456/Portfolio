@@ -1,6 +1,3 @@
-import React, { useEffect } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -12,24 +9,21 @@ import Certificates from './components/Certificates';
 import Education from './components/Education';
 
 const App = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: false,
-      offset: 100,
-    });
-  }, []);
-
   return (
-    <div className="bg-[#020c0c] min-h-screen">
+    <div id="top" className="relative isolate min-h-screen overflow-x-clip text-fog">
+      {/* The light behind every glass panel (see .page-light in index.css) */}
+      <div aria-hidden="true" className="page-light" />
+
       <Header />
-      <HeroSection />
-      {/* <Education /> */}
-      {/* <Certificates /> */}
-      <AboutSection />
-      <Skills />
-      <Projects />
-      <Contact /> 
+      <main id="main" tabIndex={-1} className="outline-none">
+        <HeroSection />
+        {/* <Education /> */}
+        {/* <Certificates /> */}
+        <AboutSection />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

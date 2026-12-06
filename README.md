@@ -24,8 +24,21 @@ every image or video. Set `tile: 'wide'` (two columns) or `tile: 'tall'` (two ro
 large screens) to change a tile's shape, and `coverPosition` to choose which part of the
 cover stays visible when the tile crops it.
 
-The glass turns solid for visitors whose system asks for less transparency (on Windows:
-Settings → Accessibility → Visual effects → Transparency effects).
+## Change the look
+
+The whole page is glass over a green light:
+
+- `src/index.css` holds the colors (`--color-*` in `@theme`), the light behind every
+  section (`.page-light`, fixed to the window so the panels slide over it as you scroll)
+  and the two kinds of glass: `glass` (clear, for tiles and photo frames) and
+  `glass-smoke` (darker, for panels with text).
+- The font is Mona Sans, installed with the project (`@fontsource-variable/mona-sans`).
+  The name and the logo use its expanded width.
+- The glass turns solid for visitors whose system asks for less transparency (on
+  Windows: Settings → Accessibility → Visual effects → Transparency effects).
+
+The contact form has no server: "Send by email" opens the visitor's email app with a new
+message to the address in `src/components/ContactSection.jsx`, subject and text filled in.
 
 ## Deploy
 

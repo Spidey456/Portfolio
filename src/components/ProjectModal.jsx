@@ -5,9 +5,9 @@ import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
 const SWIPE_THRESHOLD = 50;
 
 const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12c155]';
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint';
 
-const roundButton = `rounded-full bg-mint/10 p-2.5 text-[#F0FAF2] ring-1 ring-mint/20 backdrop-blur-md transition-colors hover:bg-[#12c155] hover:text-[#02140d] ${focusRing}`;
+const roundButton = `rounded-full bg-mint/10 p-2.5 text-[#F0FAF2] ring-1 ring-mint/20 backdrop-blur-md transition-colors hover:bg-mint hover:text-pine ${focusRing}`;
 
 const scrollBehavior = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -132,7 +132,7 @@ const ProjectModal = ({ project, onClose }) => {
         type="button"
         onClick={close}
         aria-label="Close"
-        className={`absolute top-3 right-3 z-20 rounded-full bg-[#020c0c]/60 p-2 text-[#F0FAF2] ring-1 ring-mint/20 backdrop-blur-md transition-colors hover:bg-[#12c155] hover:text-[#02140d] lg:top-5 lg:right-5 lg:bg-mint/10 ${focusRing}`}
+        className={`absolute top-3 right-3 z-20 rounded-full bg-[#020c0c]/60 p-2 text-[#F0FAF2] ring-1 ring-mint/20 backdrop-blur-md transition-colors hover:bg-mint hover:text-pine lg:top-5 lg:right-5 lg:bg-mint/10 ${focusRing}`}
       >
         <X size={22} />
       </button>
@@ -228,7 +228,7 @@ const ProjectModal = ({ project, onClose }) => {
                         aria-label={`Show ${thumbIndex + 1} of ${total}: ${thumb.alt}`}
                         aria-current={isCurrent ? 'true' : undefined}
                         className={`relative block h-12 w-20 overflow-hidden rounded-lg ring-2 transition ${focusRing} ${
-                          isCurrent ? 'opacity-100 ring-[#12c155]' : 'opacity-60 ring-mint/10 hover:opacity-100'
+                          isCurrent ? 'opacity-100 ring-mint' : 'opacity-60 ring-mint/10 hover:opacity-100'
                         }`}
                       >
                         <img
@@ -272,7 +272,7 @@ const ProjectModal = ({ project, onClose }) => {
               <button
                 type="button"
                 onClick={watchDemo}
-                className={`inline-flex items-center gap-2 rounded-full bg-[#12c155] px-5 py-2.5 text-sm font-semibold text-[#02140d] transition-colors hover:bg-[#3ddc7f] ${focusRing}`}
+                className={`inline-flex items-center gap-2 rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-pine transition-colors hover:bg-white ${focusRing}`}
               >
                 <Play size={15} fill="currentColor" />
                 Watch demo
@@ -284,7 +284,7 @@ const ProjectModal = ({ project, onClose }) => {
                 href={project.repository}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded text-sm font-semibold text-[#12c155] transition-colors hover:text-[#DAF1DE] ${focusRing}`}
+                className={`inline-flex items-center gap-2 rounded text-sm font-semibold text-mint underline decoration-mint/35 underline-offset-4 transition-colors hover:decoration-mint ${focusRing}`}
               >
                 <FaGithub size={18} />
                 {project.repositoryLabel ?? 'Source code'}
@@ -296,7 +296,7 @@ const ProjectModal = ({ project, onClose }) => {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded text-sm font-semibold text-[#12c155] transition-colors hover:text-[#DAF1DE] ${focusRing}`}
+                className={`inline-flex items-center gap-2 rounded text-sm font-semibold text-mint underline decoration-mint/35 underline-offset-4 transition-colors hover:decoration-mint ${focusRing}`}
               >
                 <FaExternalLinkAlt size={14} />
                 Live site

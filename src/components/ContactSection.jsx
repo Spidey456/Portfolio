@@ -1,151 +1,101 @@
-import React from 'react';
-import { FaEnvelope, FaPhone, FaLinkedin, FaMapMarkerAlt, FaGithub } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaLinkedinIn } from 'react-icons/fa';
+
+const EMAIL = 'Saravia.alberto17@gmail.com';
+
+const CHANNELS = [
+  { title: 'Email', value: EMAIL, href: `mailto:${EMAIL}`, icon: FaEnvelope },
+  // { title: 'Phone', value: '+505 8492 1592', href: 'tel:+50584921592', icon: FaPhone },
+  {
+    title: 'LinkedIn',
+    value: 'linkedin.com/in/Luis_Saravia',
+    href: 'https://www.linkedin.com/in/luis-saravia-645700233/',
+    icon: FaLinkedinIn,
+    external: true,
+  },
+  // { title: 'Location', value: 'Managua, Nicaragua', href: null, icon: FaMapMarkerAlt },
+  { title: 'GitHub', value: 'github.com/Spidey456', href: 'https://github.com/Spidey456', icon: FaGithub, external: true },
+];
+
+// The site has no server, so the form opens the visitor's email app with a new message to
+// EMAIL, subject and text already filled in, ready to send.
+const sendByEmail = (event) => {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const subject = encodeURIComponent(form.get('subject'));
+  const body = encodeURIComponent(form.get('message'));
+  window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+};
+
+const fieldClass =
+  'mt-2 block w-full rounded-xl border-0 bg-pine/55 px-4 py-3 text-mist ring-1 ring-mint/15 transition-shadow placeholder:text-fog/50 focus:ring-2 focus:ring-mint focus:outline-none';
 
 const Contact = () => {
-  
-  const contactInfo = [
-    {
-      id: 1,
-      icon: FaEnvelope,
-      title: 'Email',
-      value: 'Saravia.alberto17@gmail.com',
-      link: 'mailto:Saravia.alberto17@gmail.com'
-    },
-    // {
-    //   id: 2,
-    //   icon: FaPhone,
-    //   title: 'Phone',
-    //   value: '+505 8492 1592', 
-    //   link: 'tel:+50584921592'
-    // },
-    {
-      id: 3,
-      icon: FaLinkedin,
-      title: 'LinkedIn',
-      value: 'linkedin.com/in/Luis_Saravia',
-      link: 'https://www.linkedin.com/in/luis-saravia-645700233/'
-    },
-    // {
-    //   id: 4,
-    //   icon: FaMapMarkerAlt,
-    //   title: 'Location',
-    //   value: 'Managua, Nicaragua',
-    //   link: null
-    // },
-        {
-      id: 5,
-      icon: FaGithub,
-      title: 'GitHub',
-      value: 'github.com/Spidey456',
-      link: 'https://github.com/Spidey456'
- 
-    }
-  ];
-
   return (
-    <section className="py-20" id="contact">
-      <div className="container mx-auto px-4 max-w-6xl">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-2">
-            Let's Connect.
-          </h2>
-          <div className="w-28 h-1 bg-primary mx-auto mt-2 rounded-2xl"></div>
-        </div>
+    <section id="contact" className="scroll-mt-6 px-4 py-20 sm:px-6 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="section-title">Let's connect.</h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          
-          {/* Contact Info Section */}
-          <div>
-            <p className="text-gray-400 mb-8 leading-relaxed">
-              I'm always interested in hearing about new opportunities and projects. 
-              Feel free to reach out to me through any of these channels.
+        <div className="glass-smoke mt-10 grid gap-3 rounded-[2rem] p-3 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="p-4 sm:p-7 lg:p-9">
+            <p className="max-w-[44ch] text-lg leading-relaxed text-fog">
+              I'm always interested in hearing about new opportunities and projects. Feel free to
+              reach out to me through any of these channels.
             </p>
-            
-            <div className="space-y-6">
-              {contactInfo.map((info) => {
-                const Icon = info.icon;
-                return (
-                  <div key={info.id} className="flex items-center gap-4 group">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center 
-                    group-hover:bg-primary/20 transition-colors">
-                      <Icon size={18} className="text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="text-white font-medium text-sm">{info.title}</h4>
-                      {info.link ? (
-                        <a 
-                          href={info.link}
-                          className="text-gray-400 text-sm hover:text-primary transition-colors"
-                          target={info.title === 'Location' ? '_self' : '_blank'}
-                          rel={info.title === 'Location' ? '' : 'noopener noreferrer'}
-                        >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-gray-400 text-sm">{info.value}</p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+
+            <ul className="mt-8 space-y-1">
+              {CHANNELS.map(({ title, value, href, icon: Icon, external }) => (
+                <li key={title}>
+                  <a
+                    href={href}
+                    {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                    className="group -mx-3 flex items-center gap-4 rounded-2xl p-3 transition-colors hover:bg-mint/6"
+                  >
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mint/8 text-mist ring-1 ring-mint/15 transition-colors group-hover:bg-mint group-hover:text-pine">
+                      <Icon size={18} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm text-fog">{title}</span>
+                      <span className="block truncate font-medium text-mist">{value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          
-          {/* Contact Form */}
-          <div className="bg-gray-800 rounded-lg p-6">
-            <form>
-              <div className="mb-4">
-                <label htmlFor="email" className="text-white block mb-2 text-sm font-medium">
-                  Email
-                </label>
-                <input 
-                  type="email" 
-                  id="email" 
-                  className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white
-                   text-sm focus:outline-none focus:border-primary transition-colors"
-                  placeholder="your@email.com"
-                  required
-                />
-              </div>
-              
-              <div className="mb-4">
-                <label htmlFor="subject" className="text-white block mb-2 text-sm font-medium">
-                  Subject
-                </label>
-                <input 
-                  type="text" 
-                  id="subject" 
-                  className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white 
-                  text-sm focus:outline-none focus:border-primary transition-colors"
-                  placeholder="Project idea"
-                  required
-                />
-              </div>
-              
-              <div className="mb-6">
-                <label htmlFor="message" className="text-white block mb-2 text-sm font-medium">
-                  Message
-                </label>
-                <textarea 
-                  id="message" 
-                  className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white
-                   text-sm focus:outline-none focus:border-primary transition-colors resize-none"
-                  placeholder="Tell me about your project..."
-                  rows="4"
-                  required
-                ></textarea>
-              </div>
-              
-              <button 
-                type="submit"
-                className="w-full px-6 py-2.5 bg-primary text-white rounded-lg font-medium hover:bg-primary/80
-                 transition-colors"
-              >
-                Send Message
-              </button>
-            </form>
-          </div>
+
+          <form
+            onSubmit={sendByEmail}
+            aria-label="Write to Luis"
+            className="rounded-[1.25rem] bg-mint/5 p-5 ring-1 ring-mint/10 sm:p-7 lg:p-8"
+          >
+            <label htmlFor="subject" className="block text-sm font-medium text-mist">
+              Subject
+            </label>
+            <input id="subject" name="subject" type="text" required placeholder="Project idea" className={fieldClass} />
+
+            <label htmlFor="message" className="mt-5 block text-sm font-medium text-mist">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              required
+              placeholder="Tell me about your project..."
+              className={`${fieldClass} resize-none`}
+            />
+
+            <button
+              type="submit"
+              aria-describedby="send-note"
+              className="mt-6 w-full cursor-pointer rounded-full bg-mint px-6 py-3.5 font-semibold text-pine transition-colors hover:bg-white"
+            >
+              Send by email
+            </button>
+            <p id="send-note" className="mt-3 text-center text-sm text-fog">
+              Opens your email app with your message ready to send.
+            </p>
+          </form>
         </div>
       </div>
     </section>
