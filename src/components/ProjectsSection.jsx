@@ -55,7 +55,7 @@ const ProjectPanel = ({ project, index, onOpen }) => {
         <div className="panel-shot">
           <img
             src={project.media[0].src}
-            alt=""
+            alt={`${project.title}: ${project.media[0].alt}`}
             width="1600"
             height="900"
             loading="lazy"

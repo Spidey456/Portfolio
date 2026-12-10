@@ -33,7 +33,7 @@ const App = () => {
             <div className="portrait-screen">
               <img
                 src={portrait}
-                alt="Luis Saravia, arms crossed"
+                alt="Luis Saravia, software developer, arms crossed"
                 width="1016"
                 height="1500"
                 fetchPriority="high"

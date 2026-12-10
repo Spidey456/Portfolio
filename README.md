@@ -41,6 +41,12 @@ its own colors, and the covers of the projects are blue until you point at them.
 The contact form has no server: "Send by email" opens the visitor's email app with a new
 message to the address in `src/links.js`, subject and text filled in.
 
+## Search engines
+
+The title, the description and the structured data (schema.org) are in `index.html`; `public/` has
+`robots.txt` and `sitemap.xml`. `npm run build` also writes the whole page as HTML (`prerender.mjs`),
+so they can read it without running JavaScript.
+
 ## Deploy
 
 Production runs on Vercel (project `luis-saravia`), which is connected to this

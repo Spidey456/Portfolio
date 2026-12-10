@@ -9,7 +9,7 @@ const Footer = () => (
     <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="knob">
       <FaGithub size={20} aria-hidden="true" />
     </a>
-    <p className="dock-slot">© {new Date().getFullYear()} Luis Saravia</p>
+    <p className="dock-slot" suppressHydrationWarning>© {new Date().getFullYear()} Luis Saravia</p>
     <a href="#top" aria-label="Back to top" className="knob">
       <ArrowUp size={20} aria-hidden="true" />
     </a>
