@@ -1,7 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// Mona Sans with its width axis: the expanded name and logo, normal-width text
-import '@fontsource-variable/mona-sans/wdth.css'
+// Mona Sans for text, Anton for the tall titles
+import '@fontsource-variable/mona-sans/wght.css'
+import '@fontsource/anton/latin-400.css'
 import './index.css'
 import App from './App.jsx'
 

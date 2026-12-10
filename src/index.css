@@ -1,218 +1,1037 @@
 @import "tailwindcss";
 
-/* For visitors who ask their system for less transparency: glass becomes solid */
-@custom-variant reduce-transparency (@media (prefers-reduced-transparency: reduce));
+/* Stand-ins while the fonts download, resized to take the same room, so nothing moves when they
+   arrive: Arial for Mona Sans, Impact for Anton. */
+@font-face {
+  font-family: "Mona Sans Fallback";
+  src: local("Arial"), local("Roboto");
+  font-weight: 200 500;
+  size-adjust: 104.5%;
+  ascent-override: 104.5%;
+  descent-override: 30.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mona Sans Fallback";
+  src: local("Arial Bold"), local("Roboto Bold");
+  font-weight: 600 900;
+  size-adjust: 101%;
+  ascent-override: 108%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anton Fallback";
+  src: local("Impact"), local("Arial Narrow Bold"), local("Roboto Condensed Bold");
+  size-adjust: 92.5%;
+  ascent-override: 127%;
+  descent-override: 35.6%;
+  line-gap-override: 0%;
+}
 
 @theme {
-  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Mona Sans Variable", "Mona Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-tall: "Anton", "Anton Fallback", Impact, sans-serif;
 
-  /* Green light on pine, seen through mint-tinted glass */
-  --color-pine: #021310;
-  --color-canopy: #0b2b26;
-  --color-leaf: #12c155;
-  --color-mint: #DAF1DE;
-  --color-mist: #F0FAF2;
-  --color-fog: #c3d9cb;
+  /* Six blues, from the bottom of the sea to ice. Dark ones are the glass everything sits on,
+     light ones what you read and press. `night` is the page, `coal` a step up from it, `bone`
+     the text and `ash` the quiet text. */
+  --color-navy: #03195b;
+  --color-royal: #0b2cb1;
+  --color-cobalt: #1951fc;
+  --color-sky: #3781fc;
+  --color-ice: #6ab9ff;
+  --color-frost: #cbe9fd;
+  --color-night: #020512;
+  --color-coal: #06123c;
+  --color-ash: #bcd2f5;
+  --color-bone: #f3f8ff;
 
-  --animate-fade-in: fade-in 200ms ease-out;
-  --animate-modal-in: modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-menu-in: menu-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-name-in: name-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-pane-in: pane-in 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
-
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes modal-in {
-    from { opacity: 0; transform: translateY(1rem) scale(0.98); }
-    to { opacity: 1; transform: none; }
-  }
-
-  @keyframes menu-in {
-    from { opacity: 0; transform: translateY(-0.5rem) scale(0.98); }
-  }
-
-  @keyframes name-in {
-    from { opacity: 0; transform: translateY(0.08em); }
-  }
-
-  /* The hero pane rises gently into place under the name */
-  @keyframes pane-in {
-    from { opacity: 0; transform: translateY(1.5rem); }
-  }
-}
-
-/* Clear glass: project tiles and photo frames. Hover and focus brighten it by changing
-   --glass-fill and --glass-stroke. Solid when the visitor asks for less transparency or the
-   browser cannot blur what is behind it. */
-@utility glass {
-  --glass-fill: rgb(218 241 222 / 0.06);
-  --glass-stroke: rgb(218 241 222 / 0.14);
-  background-color: var(--glass-fill);
-  background-image: linear-gradient(140deg, rgb(255 255 255 / 0.07), transparent 42%);
-  border: 1px solid var(--glass-stroke);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 30px 60px -30px rgb(0 0 0 / 0.8);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-
-  @media (prefers-reduced-transparency: reduce) {
-    background-color: var(--color-canopy);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    background-color: var(--color-canopy);
-  }
-}
-
-/* Smoked glass: the navigation and every panel that holds text. Dark enough for body text
-   even where the light behind it is brightest. --smoke-fill lightens or darkens one panel. */
-@utility glass-smoke {
-  background-color: var(--smoke-fill, rgb(3 24 20 / 0.52));
-  background-image: linear-gradient(150deg, rgb(255 255 255 / 0.06), transparent 38%);
-  border: 1px solid rgb(218 241 222 / 0.12);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    0 40px 80px -40px rgb(0 0 0 / 0.85);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
-  backdrop-filter: blur(28px) saturate(150%);
-
-  @media (prefers-reduced-transparency: reduce) {
-    background-color: #08221d;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    background-color: #08221d;
-  }
+  /* Quick off the mark, soft landing: every small movement uses it */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
-  html {
-    background-color: var(--color-pine);
+  :root {
     color-scheme: dark;
-    /* Keep the page from shifting sideways when a project opens and the scrollbar goes */
+    /* the page's left and right margins, and the room between them */
+    --edge: clamp(1rem, 4vw, 4rem);
+    --wrap: min(100vw - 2 * var(--edge), 104rem);
+    /* phones: the height of the browser bar that hides as you scroll */
+    --bar: calc(100lvh - 100svh);
+
+    /* Liquid glass: its body (one per blue), the light along its rim, and a gleam in two corners.
+       `clear` lies on the page, `deep` on what scrolls under it, `pane` on the photo. */
+    --clear: linear-gradient(rgb(106 185 255 / 0.2), rgb(11 44 177 / 0.42) 45%, rgb(3 25 91 / 0.56));
+    --deep: linear-gradient(rgb(25 81 252 / 0.36), rgb(3 25 91 / 0.62) 45%, rgb(2 13 54 / 0.7));
+    --pane: linear-gradient(rgb(11 44 177 / 0.36), rgb(3 18 72 / 0.6));
+    --window: linear-gradient(rgb(9 38 150 / 0.6), rgb(2 8 36 / 0.82));
+    /* a sheet of light across it */
+    --sheen: linear-gradient(118deg, rgb(203 233 253 / 0.2), transparent 46%);
+    --royal: linear-gradient(#1740d4, var(--color-royal) 45%, #08208a);
+    --blue: linear-gradient(#3168ff, var(--color-cobalt) 45%, #103fd8);
+    --sky: linear-gradient(#4488ff, var(--color-sky) 45%, #2568e6);
+    --frost: linear-gradient(168deg, #f6fcff 4%, var(--color-frost) 30%, var(--color-ice) 82%, #93ceff);
+    --rim:
+      inset 0 1px 0 rgb(243 248 255 / 0.75), inset 0 0 0 1px rgb(164 211 255 / 0.3),
+      inset 0 -1px 0 rgb(106 185 255 / 0.5), inset 0 -0.75rem 1.25rem -0.75rem rgb(55 129 252 / 0.6);
+    --gleam:
+      radial-gradient(3.5rem 1.25rem at calc(100% - 2rem) 0, rgb(255 255 255 / 0.42), transparent),
+      radial-gradient(2rem 1.5rem at 0.5rem 100%, rgb(203 233 253 / 0.26), transparent);
+    --hair: rgb(106 185 255 / 0.32);
+
+    --plate-top: rgb(25 81 252 / 0.3);
+    --plate-end: rgb(2 8 36 / 0.5);
+  }
+
+  /* Whoever asks their system for less transparency gets the same glass, solid */
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --clear: linear-gradient(#0d33b4, #07217f 48%, #041660);
+      --deep: linear-gradient(#0a2a9c, #051c66 55%, #03124a);
+      --pane: linear-gradient(#0a2a9c, #031455);
+      --window: linear-gradient(#07206f, #020a2c);
+      --sheen: none;
+      --plate-top: #06207a;
+      --plate-end: #020a30;
+    }
+  }
+
+  html {
+    background-color: var(--color-night);
+    color: var(--color-bone);
+    scrollbar-color: rgb(106 185 255 / 0.55) var(--color-night);
     scrollbar-gutter: stable;
+    /* what you tab to stops below the floating header, not under it */
+    scroll-padding-top: 5.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
+
+  /* Sections bring their own room for the header */
+  section[id], main { scroll-margin-top: -5.5rem; }
 
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
 
-  /* Keep the page from scrolling while a project is open */
+  /* With a project open the page stays put */
   body:has(dialog[open]) { overflow: hidden; }
 
+  a, button { touch-action: manipulation; }
+  button { -webkit-user-select: none; user-select: none; }
+
   ::selection {
-    background-color: var(--color-mint);
-    color: var(--color-pine);
+    background-color: var(--color-frost);
+    color: var(--color-navy);
   }
 
+  /* White with a dark edge, so it shows on every blue */
   :focus-visible {
-    outline: 2px solid var(--color-mint);
+    outline: 3px solid #fff;
     outline-offset: 3px;
-  }
-
-  :root {
-    --primary: #09663f;
-    --secondary: #8EB69B;
-    --dark: #051F20;
-    --dark-secondary: #0B2B26;
-    --accent: #163832;
-    --light: #DAF1DE;
+    box-shadow: 0 0 0 3px var(--color-night);
   }
 }
 
 @layer components {
-  /* The light behind all the glass. Fixed like a wallpaper, so the panels slide over it as
-     the page scrolls and their tint shifts. Soft emerald and teal washes, plus two firmer
-     shapes that the glass visibly frosts. The grain keeps the gradients from banding. */
-  .page-light {
+  .wrap {
+    width: min(100% - 2 * var(--edge), 104rem);
+    margin-inline: auto;
+  }
+
+  /* ---------- Materials ---------- */
+
+  /* The room, out of focus. It drifts a little as the page scrolls. */
+  .backdrop {
     position: fixed;
-    inset: 0 0 auto;
-    height: 100vh;
-    height: 100lvh;
+    inset: -8lvh 0;
     z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(circle 11vmax at 86% 34%, rgb(45 212 191 / 0.5), rgb(45 212 191 / 0.26) 60%, transparent 68%),
-      radial-gradient(circle 8vmax at 9% 78%, rgb(110 231 183 / 0.5), rgb(52 211 153 / 0.24) 56%, transparent 68%),
-      radial-gradient(60vmax 42vmax at 0% 0%, rgb(18 193 85 / 0.42), transparent 70%),
-      radial-gradient(46vmax 46vmax at 100% 48%, rgb(20 184 166 / 0.32), transparent 70%),
-      radial-gradient(64vmax 36vmax at 30% 100%, rgb(9 102 63 / 0.7), transparent 70%),
-      radial-gradient(42vmax 30vmax at 92% 100%, rgb(14 116 144 / 0.42), transparent 70%),
-      linear-gradient(170deg, #032019, #021310 55%, #010f0c);
+    background: url("./assets/backdrop.webp") center / 100% 100%;
   }
-
-  .page-light::after {
-    content: '';
+  /* Two balls of blue in it, the only things in the room with an edge: what makes the glass that
+     passes over them look like glass */
+  .backdrop::before, .backdrop::after {
+    content: "";
     position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.12;
-    mix-blend-mode: overlay;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, #4a94ff, var(--color-sky) 12%, var(--color-cobalt) 36%, var(--color-royal) 62%, var(--color-navy) 88%);
+    box-shadow: 0 0 5rem rgb(25 81 252 / 0.3);
+  }
+  .backdrop::before { top: calc(8lvh + 50svh); left: calc(50% - var(--wrap) / 2 - 7rem); width: clamp(7rem, 22svh, 13rem); }
+  .backdrop::after { top: calc(8lvh + 43svh); right: calc(50% - var(--wrap) / 2 + 0.75rem); width: clamp(10rem, 38svh, 24rem); }
+  @media (max-width: 767px), (orientation: portrait) {
+    .backdrop::before { top: calc(8lvh + 76svh); left: -2rem; width: 27vw; }
+    .backdrop::after { top: calc(8lvh + 48svh); right: -1.5rem; width: 42vw; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .backdrop::before, .backdrop::after { content: none; }
   }
 
-  .section-title {
-    font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
-    font-weight: 700;
-    font-stretch: 112.5%;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: var(--color-mist);
-    text-wrap: balance;
+  /* Glass, and how much it blurs what it lies over: small pieces less than big ones, and the
+     header dims it too, because anything can scroll under it. (No variables in the blur: older
+     Safaris cannot read them there.) */
+  .slab, .glass { border-radius: 999px; }
+  .slab, .glass { background: var(--gleam), var(--sheen), var(--clear); }
+  .slab { box-shadow: var(--rim), 0 0.75rem 2rem -0.75rem rgb(1 5 24 / 0.8); }
+  .glass { box-shadow: var(--rim), 0 1.25rem 2.5rem -1rem rgb(1 5 24 / 0.75); }
+  .glass, .slab { backdrop-filter: blur(14px) saturate(1.4) brightness(0.85); }
+  .about-card, .plate-frost, .tools::before { backdrop-filter: blur(26px) saturate(1.3); }
+  .site-nav, .shortcuts { backdrop-filter: blur(18px) saturate(1.5) brightness(0.62); background: var(--gleam), var(--deep); }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass, .slab, .plate-frost, .tools::before, .site-nav, .shortcuts { backdrop-filter: none; }
   }
 
-  /* Hero: the name stands on the glass pane, the foot of its letters on the pane's top
-     edge. One line on every screen: most of the width on phones, about two thirds on wide
-     screens, at most 9rem. --name-size drives both, so the pane follows the name. */
+  .plate { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .plate svg { position: relative; display: block; overflow: visible; }
+  .plate-frost { position: absolute; inset: 0; }
+
+  /* Tall letters of ice */
+  .metal {
+    font-family: var(--font-tall);
+    font-weight: 400;
+    text-transform: uppercase;
+    background: var(--letters, linear-gradient(174deg, #fff 14%, #def1ff 36%, var(--color-ice) 62%, var(--color-frost) 80%, var(--color-ice)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (forced-colors: active) {
+    .metal { color: CanvasText; background: none; }
+  }
+
+  .tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 1.25rem;
+    background: var(--frost);
+    box-shadow: inset 0 1px 1px #fff, inset 0 0 0.75rem rgb(255 255 255 / 0.6), 0 0.5rem 1.75rem -0.375rem rgb(25 81 252 / 0.85);
+    color: var(--color-navy);
+  }
+
+  .spaced { font-weight: 650; text-transform: uppercase; letter-spacing: 0.32em; margin-right: -0.32em; }
+
+  /* The drop that joins one shape to the next */
+  .neck {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    width: 4rem;
+    /* its waist is as wide as the middle of this, so the light runs down its sides */
+    background: linear-gradient(90deg, transparent 14%, var(--color-sky) 30%, var(--color-royal) 42%, var(--color-royal) 58%, var(--color-sky) 70%, transparent 86%);
+    mask:
+      radial-gradient(1.15rem 52% at 0 50%, transparent 97%, #000),
+      radial-gradient(1.15rem 52% at 100% 50%, transparent 97%, #000);
+    mask-composite: intersect;
+  }
+
+  /* ---------- Buttons and links ----------
+     Ice rises inside them when you point at them. */
+
+  .btn, .pill {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: scale 140ms var(--ease-out), color 160ms ease;
+  }
+  .pill { min-height: 3.25rem; padding-inline: 1.5rem; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9375rem; }
+  .btn::before, .pill::before, .long-link::before, .shortcut::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background: var(--frost);
+    transform: translateY(102%);
+    transition: transform 280ms var(--ease-out);
+  }
+  .btn:active, .pill:active, .long-link:active, .key:active, .tile:active, .knob:active { scale: 0.96; }
+
+  .btn-solid { background: var(--gleam), var(--blue); box-shadow: var(--rim), 0 0.5rem 1.75rem -0.5rem rgb(25 81 252 / 0.9); color: #fff; }
+  .btn-line { background: var(--gleam), var(--deep); box-shadow: var(--rim); color: var(--color-bone); }
+  .btn-round { width: 2.75rem; padding: 0; flex: none; }
+
+  /* As wide as the page */
+  .long-link {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: 1rem clamp(1.5rem, 4vw, 3rem);
+    font-size: clamp(0.6875rem, 0.35rem + 1.1vw, 1.125rem);
+    transition: scale 140ms var(--ease-out), color 160ms ease;
+  }
+  .long-link .spaced { letter-spacing: clamp(0.05em, 0.55vw - 0.12em, 0.32em); margin: 0; }
+  .long-link svg:last-child { transition: transform 260ms var(--ease-out); }
+
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.8125rem 1.25rem;
+    border: 1px solid rgb(106 185 255 / 0.55);
+    border-radius: 1.5rem;
+    background-color: rgb(2 10 44 / 0.6);
+    font-size: 1rem;
+    transition: border-color 150ms ease;
+  }
+  .field::placeholder { color: var(--color-ash); opacity: 1; }
+  .field:focus { border-color: #fff; outline: 2px solid #fff; outline-offset: 0; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::before, .pill:hover::before, .group:hover .pill::before,
+    .long-link:hover::before, .shortcut:hover::before { transform: none; }
+    .btn:hover, .pill:hover, .group:hover .pill, .long-link:hover, .shortcut:hover { color: var(--color-navy); }
+    .long-link:hover svg:last-child { transform: translateX(0.35rem); }
+    .field:hover { border-color: var(--color-frost); }
+  }
+
+  /* Names that show beside an icon when you point at it */
+  .tip { position: relative; }
+  .tip::after {
+    content: attr(data-tip);
+    content: attr(data-tip) / "";
+    position: absolute;
+    left: calc(100% + 0.75rem);
+    top: 50%;
+    z-index: 5;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background-color: var(--color-navy);
+    color: var(--color-bone);
+    font-size: 0.875rem;
+    font-weight: 550;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-0.25rem, -50%);
+    transition: opacity 120ms ease, transform 160ms var(--ease-out);
+  }
+  .pad .tip::after { left: 50%; top: auto; bottom: calc(100% + 0.5rem); transform: translate(-50%, 0.25rem); }
+  .tip:focus-visible::after { opacity: 1; transform: translateY(-50%); }
+  .pad .tip:focus-visible::after { transform: translate(-50%, 0); }
+  @media (hover: hover) and (pointer: fine) {
+    .tip:hover::after { opacity: 1; transform: translateY(-50%); }
+    .pad .tip:hover::after { transform: translate(-50%, 0); }
+  }
+
+  /* ---------- Header ---------- */
+
+  .site-header { top: max(0.75rem, env(safe-area-inset-top)); }
+  .site-nav { display: flex; align-items: center; padding: 0.3125rem; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: clamp(0.5rem, 2vw, 1.375rem);
+    border-radius: 999px;
+    color: var(--color-ash);
+    font-size: clamp(0.75rem, 0.66rem + 0.4vw, 0.9375rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: scale 140ms var(--ease-out), color 140ms ease;
+  }
+  .nav-link:active { scale: 0.96; }
+  .nav-link[aria-current] { color: #fff; font-weight: 750; }
+  .nav-menu { min-width: 2.75rem; color: var(--color-bone); cursor: pointer; }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover { color: #fff; }
+  }
+
+  .shortcuts {
+    position: fixed;
+    inset: 5rem auto auto 50%;
+    width: min(18rem, 100% - 2rem);
+    margin: 0;
+    translate: -50% 0;
+    padding: 0.5rem;
+    border-radius: 1.75rem;
+    color: var(--color-bone);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.97);
+    transform-origin: 50% 0;
+    transition:
+      opacity 140ms var(--ease-out),
+      transform 140ms var(--ease-out),
+      overlay 140ms allow-discrete,
+      display 140ms allow-discrete;
+  }
+  .shortcuts:popover-open { opacity: 1; transform: none; transition-duration: 200ms; }
+  /* under the button that opens it, where the browser can tell */
+  @supports (position-area: bottom span-right) {
+    .shortcuts { inset: auto; position-area: bottom span-right; margin: 0.75rem 0 0 -0.375rem; translate: none; transform-origin: 1.5rem 0; }
+  }
+  @starting-style {
+    .shortcuts:popover-open { opacity: 0; transform: translateY(-0.5rem) scale(0.97); }
+  }
+  .shortcut {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-inline: 1.125rem;
+    border-radius: 1.25rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Scroll ----------
+     What moves with the scroll (.scrub) is a normal animation whose clock is the scrollbar. Each
+     one names its movement (--move), the section that times it (--clock), where it starts (--at)
+     and how long it takes (--for), from 0 to 1 of that section. Browsers without scroll timelines
+     get the same animation, paused and wound by hand to the --p that useScrub.js writes. */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scrub {
+      animation-name: var(--move, none);
+      animation-duration: 1s;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    @supports (animation-timeline: view()) {
+      /* inset 0: count from the edge of the window, not from below the header */
+      .stage { view-timeline: --stage block; view-timeline-inset: 0px; }
+      .about { view-timeline: --reading block; view-timeline-inset: 0px; }
+      .panels { view-timeline: --panels block; view-timeline-inset: 0px; }
+
+      .scrub {
+        animation-timeline: var(--clock);
+        animation-range:
+          contain calc(var(--at) * 100%)
+          contain calc((var(--at) + var(--for)) * 100%);
+      }
+
+      .backdrop {
+        animation: drift 1s linear both;
+        animation-timeline: scroll(root);
+      }
+      /* one ball sinks and the other rises */
+      .backdrop::before, .backdrop::after { animation: sink-ball 1s linear both; animation-timeline: scroll(root); }
+      .backdrop::after { animation-name: rise-ball; }
+    }
+
+    @supports not (animation-timeline: view()) {
+      .scrub {
+        animation-play-state: paused;
+        animation-duration: calc(var(--for) * 1s);
+        animation-delay: calc((var(--at) - var(--p, 0)) * 1s);
+      }
+    }
+  }
+  @keyframes drift { to { transform: translateY(7lvh); } }
+  @keyframes sink-ball { to { transform: translateY(16lvh); } }
+  @keyframes rise-ball { to { transform: translateY(-64lvh); } }
+
+  /* ---------- Stage: the first two sections, with the photo standing still between them ----------
+     Three layers: the black card, the person, and what you read and press. */
+
+  .stage { --clock: --stage; position: relative; isolation: isolate; }
+
+  .portrait {
+    /* where the head is, and how tall the person stands */
+    --x: calc(50% - var(--wrap) * 0.14);
+    --tall: min(100svh - 8.25rem, 56vw);
+
+    position: absolute;
+    /* it goes on standing still for a while as the next section slides over it */
+    inset: 0 0 -40lvh;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .portrait-screen { position: sticky; top: 0; height: 100lvh; overflow: clip; }
+  .portrait-figure {
+    position: absolute;
+    bottom: 0;
+    left: var(--x);
+    translate: -53.5% 0;
+    height: calc(var(--tall) + var(--bar));
+    width: auto;
+    max-width: none;
+    aspect-ratio: 1016 / 1500;
+    transform-origin: 53.5% 100%;
+    --move: dolly;
+    --at: 0;
+    --for: 1;
+  }
+  @keyframes dolly { to { transform: translateX(-9%) scale(1.06); } }
+
   .hero {
-    --name-size: clamp(2.5rem, 8vw + 1.25rem, 9rem);
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1.36fr) minmax(0, 1fr);
+    gap: 1rem;
+    min-height: max(100svh, 44rem);
+    padding-block: 5.5rem 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .notch-label { position: absolute; top: 5.25rem; left: 50%; z-index: 1; translate: -50% 0; }
+  .notch-label .slab {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    height: 2.5rem;
+    padding: 0 1.5rem 0 calc(1.5rem + 0.6em);
+    font-size: 0.875rem;
+    letter-spacing: 0.6em;
+  }
+
+  .hero-card { position: relative; }
+  .hero-card > .plate { z-index: 0; }
+
+  /* the light on the wall behind the head */
+  .hero-glow {
+    position: absolute;
+    left: 36%;
+    top: 54%;
+    z-index: 0;
+    width: min(38rem, 90%);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(106 185 255 / 0.85), rgb(25 81 252 / 0.5) 42%, transparent 82%);
+    clip-path: inset(var(--glow-cut, 0px) 0 0 0);
+    opacity: 0.825;
+  }
+
+  .hero-id { position: absolute; left: 2.25rem; top: 1.75rem; z-index: 3; }
+  .hero-ring {
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background: linear-gradient(var(--color-royal), var(--color-navy)) padding-box, var(--frost) border-box;
+    border: 3px solid transparent;
+    box-shadow: 0 0 0 0.5rem rgb(106 185 255 / 0.16);
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .hero-ring .metal { padding-inline: 0.08em; }
+  .hero-school { margin-top: 1.75rem; font-weight: 600; line-height: 1.35; }
+  .hero-school svg { margin-bottom: 0.5rem; }
+  .hero-school span { display: block; font-weight: 450; color: var(--color-ash); }
+
+  .hero-dots { position: absolute; right: 2.5rem; top: 1.75rem; z-index: 3; display: flex; gap: 0.75rem; }
+  .hero-dots i { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--frost); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.8); }
+  .hero-dots i:nth-child(1) { background: var(--blue); }
+  .hero-dots i:nth-child(2) { background: var(--sky); }
 
   .hero-name {
-    font-size: var(--name-size);
-    font-weight: 700;
-    font-stretch: 120%;
-    line-height: 0.9;
-    letter-spacing: -0.035em;
-    color: var(--color-mist);
+    position: absolute;
+    inset: 4rem 2.75rem 1.5rem 51%;
+    z-index: 3;
+    display: grid;
+    align-content: center;
+  }
+  .hero-name h1 {
+    /* the first and last name in one line, from the head to the edge of the card */
+    font-size: min(calc((var(--wrap) * 0.49 - 2.75rem) / 4.9), 18svh);
+    line-height: 1.16;
+    white-space: nowrap;
+  }
+  .hero-role { margin-top: 0.75rem; font-size: clamp(1.125rem, 1.7vw, 1.625rem); font-weight: 550; line-height: 1.2; }
+  .hero-tag { margin-top: 0.625rem; max-width: 34ch; font-size: clamp(1rem, 1.2vw, 1.1875rem); line-height: 1.45; color: #dceaff; text-wrap: pretty; }
+
+  .hero-deck {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    min-height: 0;
+  }
+  .rail { display: flex; flex-direction: column; justify-content: space-evenly; min-height: 0; padding-block: 0.5rem; }
+  .rail li { display: grid; place-items: center; flex: 1; min-height: 0; }
+  .rail svg { max-height: 80%; }
+
+  .cluster {
+    grid-column: 3;
+    display: grid;
+    grid-template: "pad cta" minmax(0, 1fr) / auto auto;
+    gap: 1rem;
+    min-height: 0;
+  }
+  .pad { grid-area: pad; display: grid; grid-template-columns: auto auto; place-items: center; align-self: end; height: 100%; max-height: 15.5rem; gap: 0.625rem; padding: 0.875rem; border-radius: 1.75rem; }
+  .key {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: var(--royal);
+    box-shadow: inset 0 1px 0 rgb(203 233 253 / 0.65), inset 0 -0.5rem 0.75rem -0.375rem rgb(106 185 255 / 0.55);
+    cursor: pointer;
+    transition: scale 140ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+  }
+  .pad li:nth-child(2) .key { background: var(--blue); }
+  .pad li:nth-child(3) .key { background: var(--sky); }
+  .pad .key-on { background: var(--frost); color: var(--color-navy); }
+  .cta { grid-area: cta; display: grid; align-content: end; gap: 0.75rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .pad .key:hover { background: var(--color-frost); color: var(--color-navy); }
   }
 
-  /* With a line-height of 0.9 the baseline sits 0.07em above the bottom of the name's box,
-     and round letters dip 0.015em below it: pulling the pane up 0.055em puts the foot of
-     the letters right on its top edge, with none of them under the glass */
-  .hero-pane {
-    margin-top: calc(var(--name-size) * -0.055);
+  /* Short, wide screens */
+  @media (max-height: 780px) and (min-width: 768px) and (orientation: landscape) {
+    .hero { grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0.75rem; min-height: max(100svh, 38rem); }
+    .hero-name h1 { font-size: min(calc((var(--wrap) * 0.49 - 2.75rem) / 4.9), 15svh); }
+    .hero-role { margin-top: 0.375rem; }
+    .hero-id { top: 1.25rem; }
+    .hero-ring { width: 5rem; height: 5rem; font-size: 1.625rem; }
+    .hero-school { margin-top: 1.25rem; }
+    .hero-school svg { display: none; }
+    .key { width: 4rem; height: 4rem; }
+    .pad { padding: 0.5rem 0.875rem; }
   }
-}
 
-@layer utilities {
-  .bg-primary { background-color: var(--primary); }
-  .bg-secondary { background-color: var(--secondary); }
-  .bg-dark { background-color: var(--dark); }
+  /* Tall screens, like the poster it comes from: the head under the notch, the name beside it in
+     two lines, and the controls down both sides of the person */
+  @media (max-width: 767px), (orientation: portrait) {
+    .portrait { --x: calc(50% - var(--wrap) * 0.14); --tall: min(80svh, 94vw * 1.476); }
+    .portrait-figure {
+      top: 8rem;
+      bottom: auto;
+      height: var(--tall);
+      transform-origin: 53.5% 0;
+      mask-image: linear-gradient(#000 84%, transparent 99%);
+    }
+    .hero { grid-template-rows: max(23rem, 46svh) minmax(20rem, 1fr); min-height: max(100svh, 48rem); gap: 0.75rem; }
 
-  .text-primary { color: var(--primary); }
-  .text-secondary { color: var(--secondary); }
-  .text-light { color: var(--light); }
+    .notch-label .slab { height: 2.25rem; padding-inline: 0.875rem; font-size: 0.6875rem; letter-spacing: 0.34em; padding-left: calc(0.875rem + 0.34em); }
+    .hero-glow { left: 40%; top: 60%; }
+    .hero-id { left: 0.75rem; top: 0.75rem; }
+    .hero-ring { width: 3.5rem; height: 3.5rem; font-size: 1.125rem; box-shadow: 0 0 0 0.3125rem rgb(106 185 255 / 0.16); }
+    .hero-school { display: none; }
+    .hero-dots { right: 1.125rem; top: 1.25rem; gap: 0.4375rem; }
+    .hero-dots i { width: 0.8125rem; height: 0.8125rem; }
 
-  .border-primary { border-color: var(--primary); }
+    .hero-name { inset: 3.75rem 1rem 1rem 55%; align-content: start; }
+    .hero-name h1 { font-size: calc((var(--wrap) * 0.45 - 1rem) / 3.12); line-height: 1.14; }
+    .hero-name h1 span { display: block; }
+    .hero-role { font-size: clamp(0.9375rem, 2.6vw, 1.5rem); }
+    .hero-tag { font-size: clamp(0.8125rem, 2.1vw, 1.25rem); }
 
-  .from-primary { --tw-gradient-from: var(--primary); }
-  .from-secondary { --tw-gradient-from: var(--secondary); }
-  .from-dark { --tw-gradient-from: var(--dark); }
+    .hero-deck { grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; }
+    .cluster {
+      grid-column: 2;
+      grid-template: "pad" minmax(0, 1fr) "cta" auto / minmax(0, 1fr);
+      gap: 0.625rem;
+      justify-items: end;
+    }
+    .key { width: 3.25rem; height: 3.25rem; }
+    .pad { height: auto; padding: 0.625rem; gap: 0.5rem; border-radius: 1.5rem; }
 
-  .to-primary { --tw-gradient-to: var(--primary); }
-  .to-secondary { --tw-gradient-to: var(--secondary); }
-  .to-dark { --tw-gradient-to: var(--dark); }
+    /* they would pass over the face on their way up (see the end of the next block) */
+    @supports not (animation-timeline: view()) {
+      .hero-deck { --move: fade-away; --at: 0.04; --for: 0.12; }
+      .hero-deck:focus-within { animation: none; }
+    }
+  }
 
-  .via-primary { --tw-gradient-via: var(--primary); }
-  .via-secondary { --tw-gradient-via: var(--secondary); }
+  /* The smallest phones */
+  @media (max-width: 379px) {
+    .hero-dots { display: none; }
+  }
+
+  /* The first screen puts itself together */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-card > .plate { animation: set-down 800ms var(--ease-out) backwards; }
+    .portrait-screen { animation: step-up 900ms var(--ease-out) both; }
+    .hero-id, .hero-dots { animation: come-up 600ms var(--ease-out) 260ms both; }
+    .hero-name > * { animation: come-up 700ms var(--ease-out) 200ms both; }
+    .hero-name > :nth-child(2) { animation-delay: 280ms; }
+    .hero-name > :nth-child(3) { animation-delay: 340ms; }
+    .hero-deck > .rail { animation: from-left 600ms var(--ease-out) 300ms both; }
+    .cluster > * { animation: pop 500ms var(--ease-out) var(--wait, 340ms) both; }
+    .cluster > :nth-child(2) { --wait: 400ms; }
+
+    /* On tall screens the controls also fade as you scroll. Each one by itself and not all at
+       once in their parent: glass inside something that fades cannot blur what is behind it. */
+    @supports (animation-timeline: view()) {
+      @media (max-width: 767px), (orientation: portrait) {
+        .hero-deck > .rail { --in: from-left; }
+        .hero-deck > .rail, .hero-deck .cluster > * {
+          animation: var(--in, pop) 500ms var(--ease-out) var(--wait, 340ms) both, fade-away 1s linear both;
+          animation-timeline: auto, var(--clock);
+          animation-range: normal, contain 4% contain 16%;
+        }
+        .hero-deck:focus-within :is(.rail, .cluster > *) { animation: none; }
+      }
+    }
+  }
+  @keyframes set-down { from { opacity: 0; transform: translateY(-1.5rem) scale(0.97); } }
+  @keyframes fade-away { to { opacity: 0; pointer-events: none; } }
+  @keyframes step-up { from { transform: translateY(2.5rem); } }
+  @keyframes come-up { from { opacity: 0; transform: translateY(1.25rem); } }
+  @keyframes from-left { from { opacity: 0; transform: translateX(-1.5rem); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.9); } }
+
+  /* ---------- About: a glass card whose text lights up as you read it ----------
+     --n words; --i is a word's number. The screen holds still while it does. */
+
+  .about { --clock: --reading; position: relative; z-index: 3; }
+  .about-stick { display: grid; align-items: center; justify-items: end; min-height: 100svh; padding-block: 5.5rem calc(4.25rem + var(--bar)); }
+  .about-card { width: min(44rem, 56%); padding: clamp(1.5rem, 3vw, 3rem); border-radius: 2.75rem; background: radial-gradient(60% 45% at 100% 0, rgb(106 185 255 / 0.3), transparent), var(--sheen), var(--pane); }
+  .about-title { font-size: clamp(2.25rem, 4vw, 4rem); line-height: 1.15; }
+  .about-text { margin-top: 1rem; font-size: clamp(1.1875rem, min(0.8rem + 1.1vw, 3.1svh), 2rem); font-weight: 500; line-height: 1.4; }
+  .about-school { display: flex; align-items: center; gap: 1.25rem; margin-top: clamp(1.5rem, 3svh, 2.5rem); padding-top: clamp(1.25rem, 3svh, 2rem); border-top: 1px solid var(--hair); line-height: 1.4; }
+  .about-school .tile { flex: none; align-self: start; width: 4.5rem; height: 4.5rem; }
+  .about-school ul { display: grid; gap: 0.875rem; }
+  .about-school h3 { font-weight: 650; }
+  .about-school p { color: var(--color-ash); text-wrap: pretty; }
+
+  .word {
+    --move: word-on;
+    --at: calc(0.04 + var(--i) / var(--n) * 0.76);
+    --for: 0.1;
+  }
+  @keyframes word-on { from { opacity: 0.25; } }
+
+  @media (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    .about { height: 220svh; }
+    .about-stick { position: sticky; top: 0; padding-bottom: calc(1.25rem + var(--bar)); }
+  }
+  @media (max-width: 767px), (orientation: portrait) {
+    .about-stick { align-items: end; }
+    .about-card { width: 100%; border-radius: 2rem; }
+    .about-school { gap: 1rem; font-size: 0.9375rem; }
+    .about-school .tile { width: 3.5rem; height: 3.5rem; }
+  }
+
+  /* ---------- Tools: a sheet of glass that slides over the photo and darkens into the page, and
+     pills sliding past each other ---------- */
+
+  .tools {
+    position: relative;
+    z-index: 3;
+    container-type: inline-size;
+    overflow: clip;
+    margin-top: -3rem;
+    padding-block: clamp(4rem, 9vw, 8rem) 2rem;
+    border-top: 1px solid rgb(106 185 255 / 0.6);
+    border-radius: 2.75rem 2.75rem 0 0;
+    --sheet: min(34rem, 100%);
+    background: linear-gradient(transparent calc(var(--sheet) - 2px), var(--color-night) 0);
+  }
+  .tools::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: var(--sheet);
+    border-radius: inherit;
+    background: radial-gradient(50% 18rem at 100% 0, rgb(25 81 252 / 0.4), transparent), linear-gradient(var(--tools-top, rgb(8 34 138 / 0.42)), var(--color-night));
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .tools { --tools-top: #041a63; }
+  }
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 0.3em;
+    padding: 0.125em var(--edge);
+    font-family: var(--font-tall);
+    font-size: clamp(1.625rem, 5cqw, 4rem);
+    line-height: 1.3;
+  }
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.12em 0.55em;
+    border-radius: 999px;
+    background: var(--gleam), var(--royal);
+    box-shadow: var(--rim);
+    white-space: nowrap;
+  }
+  .tool svg { width: 0.72em; height: 0.72em; flex: none; }
+  .tools-row:nth-child(2) .tool { background: linear-gradient(var(--color-sky), var(--color-cobalt)); }
+  .tools-row:nth-child(3) .tool { background: var(--frost); color: var(--color-navy); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .tools-row {
+        flex-wrap: nowrap;
+        width: max-content;
+        font-size: clamp(2.5rem, 8cqw, 8.5rem);
+        animation-name: row-slide;
+        animation-duration: 1s;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view(block 0px);
+        animation-range: cover 4% cover 96%;
+      }
+      .tools-row:nth-child(even) { animation-direction: reverse; }
+    }
+  }
+  @keyframes row-slide { to { transform: translateX(calc(-100% + 100cqw)); } }
+
+  /* ---------- Projects ----------
+     Each project is a whole screen: a plate of glass, lighter than the last, with two corners cut out, one for its icon and
+     one for the button. The sizes of the cuts are the ones in ProjectsSection.jsx. */
+
+  .projects { position: relative; z-index: 3; }
+  .reel-title {
+    display: grid;
+    place-items: end center;
+    min-height: min(60svh, 48vw);
+    padding: 3rem var(--edge) 2rem;
+    border-bottom: 1px solid rgb(106 185 255 / 0.5);
+    border-radius: 0 0 2.75rem 2.75rem;
+    background-color: var(--color-night);
+  }
+  .reel-title h2 { font-size: min(24vw, 30rem); line-height: 1.12; }
+
+  .panel { padding-block: 5.25rem calc(1.25rem + var(--bar)); display: grid; align-content: center; }
+  .panel-in {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.25rem;
+    padding: 1.25rem 1.25rem 6rem;
+  }
+  .panel-icon { position: absolute; top: 0; left: 0; width: 5rem; height: 5rem; border-radius: 1.75rem; }
+  .panel-title { display: grid; align-items: center; min-height: 5rem; padding-left: 6rem; font-size: clamp(2rem, 9vw, 4.5rem); line-height: 1.12; }
+  .panel-button { position: absolute; left: 0; bottom: 0; width: 14.25rem; height: 3.75rem; }
+  .panel-shot { align-self: center; overflow: hidden; border: 1px solid var(--hair); border-radius: 1.25rem; background-color: var(--color-coal); }
+  .panel-text { align-self: end; }
+  .panel-summary { max-width: 38ch; font-size: 1.25rem; font-weight: 550; line-height: 1.35; }
+
+  .panel-flip .panel-icon, .panel-flip .panel-button { left: auto; right: 0; }
+  .panel-flip .panel-title { padding-left: 0; padding-right: 6rem; }
+
+  /* Solid, so the one it slides over does not show through */
+  .panel { --plate-top: #041e70; --plate-end: #020b30; }
+  .panel .plate-frost { display: none; }
+  .panel .plate-sheen { opacity: 0.4; }
+  .panel:nth-child(3n + 2) { --plate-top: #0e34c8; --plate-end: #041868; }
+  .panel:nth-child(3n + 3) { --plate-top: var(--color-cobalt); --plate-end: #09269e; --letters: linear-gradient(174deg, #fff 30%, var(--color-frost)); }
+  .panel:nth-child(3n + 3) .text-ash { color: #e3f2ff; }
+
+  /* its cover in blue, until you point at it */
+  .panel-shot { position: relative; isolation: isolate; }
+  .panel-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, var(--color-sky), var(--color-cobalt) 45%, var(--color-royal));
+    mix-blend-mode: color;
+    transition: opacity 420ms ease;
+  }
+  .card-photo { transition: transform 420ms var(--ease-out); }
+  .panel-in:has(:focus-visible) .panel-shot::after { opacity: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .card-photo { transform: scale(1.025); }
+    .group:hover .panel-shot::after { opacity: 0; }
+  }
+
+  @media (min-width: 1024px) {
+    .panel { align-content: stretch; }
+    .panel-in {
+      grid-template: "title title" auto "text shot" minmax(0, 1fr) / minmax(0, 17.5rem) minmax(0, 1fr);
+      gap: 1.75rem 2.5rem;
+      padding: 1.25rem 2.5rem 2.5rem;
+    }
+    .panel-title { grid-area: title; padding-left: 5.5rem; font-size: min(5.6vw, 9.6svh, 6rem); }
+    .panel-text { grid-area: text; padding-bottom: 3.75rem; }
+    .panel-summary { font-size: clamp(1.1875rem, 1.6vw, 1.5rem); }
+    .panel-shot {
+      grid-area: shot;
+      align-self: end;
+      justify-self: end;
+      border-radius: 1.75rem;
+      /* as tall as the plate leaves it under the title */
+      width: min(100%, (100svh - 17rem) * 16 / 9);
+    }
+    .panel-flip { grid-template: "title title" auto "shot text" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 17.5rem); }
+    .panel-flip .panel-title { padding-right: 5.5rem; }
+    .panel-flip .panel-shot { justify-self: start; }
+  }
+
+  /* The screens stack: each one sticks to the top, stays --hold hundredths of a screen, and the
+     next slides over it while its cover swings up and the one below sinks back. --k is a
+     project's place, --n how many there are. */
+  @media (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+    .panels {
+      --clock: --panels;
+      --hold: 45;
+      --step: calc(100 + var(--hold));
+      --total: calc((var(--n) - 1) * 100 + var(--n) * var(--hold));
+    }
+    .panels::after { content: ""; display: block; height: calc(var(--hold) * 1lvh); }
+    .panel { position: sticky; top: 0; min-height: 100lvh; }
+    .panel + .panel { margin-top: calc(var(--hold) * 1lvh); }
+
+    .panel-in {
+      --move: sink;
+      --at: calc((var(--k) * var(--step) + var(--hold)) / var(--total));
+      --for: calc(100 / var(--total));
+    }
+  }
+  @keyframes sink { to { transform: scale(0.9); opacity: 0; } }
+
+  /* ---------- Contact, and the dock at the bottom of the page ---------- */
+
+  .contact { position: relative; z-index: 3; padding-top: 7rem; }
+  .contact-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 2.5rem;
+    margin-bottom: 1rem;
+    padding: 5.75rem 1.5rem 2rem;
+  }
+  .contact .notch-label { top: 0.25rem; }
+  .contact-title { font-size: clamp(3.25rem, 8.6vw, 9rem); line-height: 1.12; }
+  @media (min-width: 1024px) {
+    .contact-card { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 4rem; padding: 6rem 3.5rem 3.5rem; }
+  }
+
+  .dock {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 1.25rem clamp(1.25rem, 4vw, 3rem) max(1.25rem, env(safe-area-inset-bottom));
+    border-radius: 2.75rem 2.75rem 0 0;
+    background: radial-gradient(30% 100% at 100% 0, rgb(106 185 255 / 0.35), transparent), linear-gradient(var(--color-royal), var(--color-navy));
+    box-shadow: inset 0 1px 0 rgb(203 233 253 / 0.6);
+  }
+  .dock .neck { top: -1.4rem; height: 1.5rem; }
+  .knob {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #fff, var(--color-frost) 40%, var(--color-ice));
+    color: var(--color-navy);
+    transition: scale 140ms var(--ease-out);
+  }
+  .dock-slot {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    width: min(24rem, 100%);
+    border-radius: 999px;
+    background-color: rgb(2 8 36 / 0.75);
+    font-size: 0.875rem;
+    color: var(--color-ash);
+  }
+
+  /* ---------- Project window ----------
+     Transitions, not keyframes, so closing it halfway through opening just turns around. */
+
+  .window {
+    opacity: 0;
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out),
+      overlay 160ms allow-discrete,
+      display 160ms allow-discrete;
+  }
+  .window { background: var(--color-night); }
+  @media (min-width: 1024px) {
+    .window {
+      background: radial-gradient(40% 40% at 100% 0, rgb(106 185 255 / 0.22), transparent), var(--sheen), var(--window);
+    }
+    @media not (prefers-reduced-transparency: reduce) {
+      .window { backdrop-filter: blur(26px) saturate(1.3); }
+    }
+  }
+  .window[open] { opacity: 1; transition-duration: 260ms; }
+  .window:not([open]) { pointer-events: none; }
+
+  .window::backdrop {
+    background-color: rgb(1 4 18 / 0.62);
+    opacity: 0;
+    transition:
+      opacity 160ms ease,
+      overlay 160ms allow-discrete,
+      display 160ms allow-discrete;
+  }
+  .window[open]::backdrop { opacity: 1; transition-duration: 220ms; }
+  .window:not([open])::backdrop { pointer-events: none; }
+
+  @starting-style {
+    .window[open], .window[open]::backdrop { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .window { transform: translateY(1.5rem) scale(0.98); }
+    .window[open] { transform: none; }
+    @starting-style {
+      .window[open] { transform: translateY(1.5rem) scale(0.98); }
+    }
+  }
+
+  /* The photos: a strip you swipe, one photo per stop */
+  .photos {
+    display: flex;
+    aspect-ratio: 4 / 3;
+    max-height: 52dvh;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .photos::-webkit-scrollbar { display: none; }
+
+  .photo {
+    flex: 0 0 100%;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    container-type: size;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .photo > * { border-radius: 0.75rem; max-width: 100cqw; max-height: 100cqh; }
+  .photo > video { width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; }
+
+  @media (min-width: 1024px) {
+    .window-grid { max-height: calc(100dvh - 4rem); }
+    /* as tall as a 16:10 photo needs, or as the screen allows */
+    .photos {
+      aspect-ratio: auto;
+      height: min((min(74rem, 100vw - 4rem) - 22rem) * 0.625, 100dvh - 14rem);
+      max-height: none;
+    }
+    .photo { padding: 2rem 2rem 1rem; }
+  }
 }

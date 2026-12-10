@@ -1,37 +1,54 @@
-import about from '../assets/about.webp';
+import { useRef } from 'react';
+import { GraduationCap } from 'lucide-react';
+import { useScrub } from '../useScrub';
 
-// The text pane overlaps the edge of the portrait ring (about a fifth of it), so the glass
-// frosts that part
+const TEXT =
+  'A creative professional with experience in web and mobile development. I adapt easily to new environments and am committed to continuous learning.';
+
+const WORDS = TEXT.split(' ');
+
+const DEGREES = [
+  { title: 'Postgraduate degree in Organizational Leadership', detail: 'Keiser University, 2026' },
+  {
+    title: "Bachelor's degree in Software Engineering",
+    detail: 'Keiser University, 2025. Focus on software engineering and clear architecture.',
+  },
+];
+
+// A glass card in front of the photo. The screen holds still while its text lights up, word by
+// word ("About" in index.css).
 const AboutSection = () => {
+  const track = useRef(null);
+  useScrub(track, 'pin');
+
   return (
-    <section id="about" className="scroll-mt-6 px-4 py-20 sm:px-6 lg:py-28">
-      <div className="mx-auto max-w-7xl">
-        <h2 className="section-title">About me</h2>
+    <section ref={track} id="about" className="about" aria-labelledby="about-title">
+      <div className="about-stick wrap">
+        <div className="about-card glass">
+          <h2 id="about-title" className="metal about-title">
+            About me
+          </h2>
 
-        <div className="mt-10 grid items-center md:mt-14 md:grid-cols-[auto_minmax(0,1fr)]">
-          <div className="glass relative mx-auto w-64 rounded-full p-3 sm:w-72 md:mx-0 md:w-[19rem] lg:w-[24rem]">
-            <img
-              src={about}
-              alt="Illustrated portrait of Luis Saravia"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-              className="aspect-square w-full rounded-full object-cover"
-            />
-          </div>
+          <p className="about-text text-pretty" style={{ '--n': WORDS.length }}>
+            {WORDS.map((word, i) => (
+              <span key={i} className="word scrub" style={{ '--i': i }}>
+                {word}{' '}
+              </span>
+            ))}
+          </p>
 
-          <div className="glass-smoke relative -mt-10 rounded-[2rem] p-7 [--smoke-fill:rgb(3_24_20/0.42)] sm:p-9 md:mt-0 md:-ml-14 lg:-ml-20 lg:p-12 reduce-transparency:mt-6 reduce-transparency:md:mt-0 reduce-transparency:md:ml-8">
-            <p className="max-w-[58ch] text-lg leading-relaxed text-mist sm:text-xl lg:text-[1.375rem]">
-              I am a dedicated Software Engineer with a passion for creating digital experiences
-              that are both functional and visually compelling. With expertise in modern web
-              technologies, I focus on solving complex problems with clean, maintainable code.
-            </p>
-            <p className="mt-5 max-w-[62ch] text-[1.0625rem] leading-relaxed text-fog">
-              My journey in tech is driven by constant learning and a desire to build tools
-              that make a real difference. Whether it's front-end aesthetics or back-end
-              architecture, I strive for excellence in every project I undertake.
-            </p>
+          <div className="about-school">
+            <span className="tile" aria-hidden="true">
+              <GraduationCap size={34} strokeWidth={1.6} />
+            </span>
+            <ul aria-label="Education">
+              {DEGREES.map(({ title, detail }) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

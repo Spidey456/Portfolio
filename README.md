@@ -17,28 +17,29 @@ Then open http://localhost:5173/
 
 Projects are listed in `src/data/projects.js`. To add one, put its images in
 `src/assets/projects/<project-name>/`, import them in that file and add an entry.
-Projects appear as glass tiles in a bento grid, in the order of that file, followed by
-a "More on GitHub" tile. Each tile shows only the first image (the cover) and the
-project name; clicking it opens a window with the description, technologies, links and
-every image or video. Set `tile: 'wide'` (two columns) or `tile: 'tall'` (two rows on
-large screens) to change a tile's shape, and `coverPosition` to choose which part of the
-cover stays visible when the tile crops it.
+Each project fills a screen, in the order of that file, followed by a "More on GitHub" link.
+The screen shows the project's name, its first image (the cover), its `summary` and its
+technologies; clicking it opens a window with the description, links and every image or video.
+Set `coverPosition` to choose which part of the cover stays visible when it is cropped, and `icon`
+to choose the icon that opens it from the first screen.
 
 ## Change the look
 
-The whole page is glass over a green light:
+The page is liquid glass in six blues (`#03195b` to `#cbe9fd`) over an out-of-focus room. The photo keeps
+its own colors, and the covers of the projects are blue until you point at them.
 
-- `src/index.css` holds the colors (`--color-*` in `@theme`), the light behind every
-  section (`.page-light`, fixed to the window so the panels slide over it as you scroll)
-  and the two kinds of glass: `glass` (clear, for tiles and photo frames) and
-  `glass-smoke` (darker, for panels with text).
-- The font is Mona Sans, installed with the project (`@fontsource-variable/mona-sans`).
-  The name and the logo use its expanded width.
-- The glass turns solid for visitors whose system asks for less transparency (on
-  Windows: Settings → Accessibility → Visual effects → Transparency effects).
+- `src/index.css` holds the colors (`--color-*` in `@theme`), the buttons and all the motion.
+  What moves with the scroll (the photo, the words of About, the tools, the projects) is a CSS
+  animation tied to the scrollbar; `src/useScrub.js` is only for browsers that cannot do that. Visitors
+  who ask their system for less motion get a still page.
+- Text is in Mona Sans and titles in Anton. Both are installed with the project (`@fontsource`).
+- The notched shapes are outlines in `src/plate.js`, drawn by `src/components/Plate.jsx`.
+- The photo of the hero is `src/assets/portrait.webp`, cut out of `hero.png`.
+- The text of About is `TEXT` in `src/components/AboutSection.jsx`. The tools are `ROWS` in
+  `src/components/Tools.jsx` and the icons in `TOOLS` in `src/components/HeroSection.jsx`.
 
 The contact form has no server: "Send by email" opens the visitor's email app with a new
-message to the address in `src/components/ContactSection.jsx`, subject and text filled in.
+message to the address in `src/links.js`, subject and text filled in.
 
 ## Deploy
 

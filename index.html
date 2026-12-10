@@ -6,7 +6,14 @@
 
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#020512" />
+
+    <!-- The first screen: its photo and its fonts, asked for before the code that uses them -->
+    <link rel="preload" href="/src/assets/portrait.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
     <title>Luis Saravia | Software Developer</title>
 
 <meta

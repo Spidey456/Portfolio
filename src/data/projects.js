@@ -1,9 +1,11 @@
 // Project data for the Projects section.
 // To add a project: put its images in src/assets/projects/<name>/, import them
-// here and add an entry. The first media item is the cover shown in the grid.
-// `tile` sets the shape of the project's tile: 'wide' spans two columns, 'tall' spans
-// two rows on large screens; leave it out for a regular tile. The grid fills in order.
-// `coverPosition` is the part of the cover to keep when a tile crops it.
+// here and add an entry. The first media item is the cover shown on the card (16:9).
+// `summary` is the sentence on the card; `description` is the full text of its window.
+// `icon` stands for it in small places (any from https://lucide.dev/icons).
+// `coverPosition` is the part of the cover to keep when it is not 16:9.
+
+import { CalendarDays, FileSearch, Shirt } from 'lucide-react';
 
 import wsCover from '../assets/projects/writing-studio/cover.webp';
 import wsDemo from '../assets/projects/writing-studio/demo.mp4';
@@ -26,12 +28,13 @@ export const projects = [
   {
     id: 'writing-studio',
     title: 'Writing Studio & Tutoring Center',
+    icon: CalendarDays,
+    summary: 'Booking and reporting platform for a university tutoring center, on web and mobile.',
     description:
       'Booking and reporting platform for Keiser University’s tutoring center, on web and mobile. Students book sessions from a shared calendar, tutors accept requests by email, and admins track attendance and the most requested courses. I built the Node.js/Express API, JWT authentication and the React Native app.',
     technologies: ['React', 'React Native', 'Node.js', 'Express', 'MySQL', 'MongoDB'],
     repository: 'https://github.com/Spidey456/Tutoring_Center_System_Mobile',
     repositoryLabel: 'Mobile app code',
-    tile: 'wide',
     media: [
       { type: 'image', src: wsCover, alt: 'Admin dashboard, mobile app and scheduling calendar' },
       {
@@ -48,13 +51,14 @@ export const projects = [
   {
     id: 'attira',
     title: 'ATTIRA',
+    icon: Shirt,
+    summary: 'Landing page for an app that plans your daily outfit with AI, from clothes you already own.',
     description:
       'Spanish-language landing page for a mobile app that uses AI to plan daily outfits from the clothes you already own. It explains the problem, walks through the four-step onboarding in an interactive phone mockup, and ends with the sign-up call to action.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     repository: 'https://github.com/Spidey456/Attira_landing',
-    tile: 'tall',
-    // Keeps the phone mockup (right side) in the tall tile and the headline in wide crops
-    coverPosition: '100% 45%',
+    // Keeps the headline and the phone mockup when the card crops the cover
+    coverPosition: '50% 45%',
     media: [
       { type: 'image', src: atHero, alt: 'Hero section with the app’s outfit feed on a phone' },
       { type: 'image', src: atProblem, alt: 'The problem: deciding what to wear every morning' },
@@ -65,6 +69,8 @@ export const projects = [
   {
     id: 'resume-analyzer',
     title: 'AI Resume Analyzer',
+    icon: FileSearch,
+    summary: 'Upload a resume, name the role you want, and get a structured review of what to fix.',
     description:
       'Upload a PDF or TXT resume, name the role you’re aiming for, and get a structured review from OpenAI: formatting and ATS problems, weak spots in each section, and concrete improvements tailored to that role.',
     technologies: ['Python', 'Streamlit', 'OpenAI API', 'PyPDF2'],
