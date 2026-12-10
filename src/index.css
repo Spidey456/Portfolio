@@ -111,6 +111,12 @@
     text-size-adjust: 100%;
   }
 
+  /* Phones: everything measured in rem, a size smaller. What you tap stays at 44px (see below). */
+  @media (max-width: 767px) {
+    html { font-size: 87.5%; }
+    :root { --edge: 1.25rem; }
+  }
+
   /* Sections bring their own room for the header */
   section[id], main { scroll-margin-top: -5.5rem; }
 
@@ -241,7 +247,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    min-height: 2.75rem;
+    min-height: max(2.75rem, 44px);
     padding: 0.5rem 1.25rem;
     border-radius: 999px;
     font-weight: 650;
@@ -266,7 +272,7 @@
 
   .btn-solid { background: var(--gleam), var(--blue); box-shadow: var(--rim), 0 0.5rem 1.75rem -0.5rem rgb(25 81 252 / 0.9); color: #fff; }
   .btn-line { background: var(--gleam), var(--deep); box-shadow: var(--rim); color: var(--color-bone); }
-  .btn-round { width: 2.75rem; padding: 0; flex: none; }
+  .btn-round { width: max(2.75rem, 44px); padding: 0; flex: none; }
 
   /* As wide as the page */
   .long-link {
@@ -293,7 +299,7 @@
     border: 1px solid rgb(106 185 255 / 0.55);
     border-radius: 1.5rem;
     background-color: rgb(2 10 44 / 0.6);
-    font-size: 1rem;
+    font-size: max(1rem, 16px); /* iOS zooms in on smaller */
     transition: border-color 150ms ease;
   }
   .field::placeholder { color: var(--color-ash); opacity: 1; }
@@ -346,7 +352,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.75rem;
+    min-height: max(2.75rem, 44px);
     padding-inline: clamp(0.5rem, 2vw, 1.375rem);
     border-radius: 999px;
     color: var(--color-ash);
@@ -358,7 +364,7 @@
   }
   .nav-link:active { scale: 0.96; }
   .nav-link[aria-current] { color: #fff; font-weight: 750; }
-  .nav-menu { min-width: 2.75rem; color: var(--color-bone); cursor: pointer; }
+  .nav-menu { min-width: max(2.75rem, 44px); color: var(--color-bone); cursor: pointer; }
   @media (hover: hover) and (pointer: fine) {
     .nav-link:hover { color: #fff; }
   }
@@ -934,8 +940,8 @@
   .knob {
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: max(2.75rem, 44px);
+    height: max(2.75rem, 44px);
     flex: none;
     border-radius: 50%;
     background: radial-gradient(circle at 34% 28%, #fff, var(--color-frost) 40%, var(--color-ice));
@@ -1033,5 +1039,26 @@
       max-height: none;
     }
     .photo { padding: 2rem 2rem 1rem; }
+  }
+
+  /* ---------- Phones: the big letters and the smallest ones ----------
+     The rest shrinks with the root's text size (see the base layer). */
+
+  @media (max-width: 767px) {
+    .nav-link { font-size: max(0.8125rem, 11px); }
+    .hero-name { left: 56%; }
+    .hero-name h1 { font-size: calc((var(--wrap) * 0.44 - 1rem) / 3.3); }
+    .hero-role { font-size: 1rem; }
+    .hero-tag { font-size: 0.875rem; }
+    .hero-deck svg { width: 20px; height: 20px; }
+    .notch-label .slab { font-size: 0.75rem; }
+    .about-text { font-size: 1.125rem; }
+    .reel-title { min-height: 42vw; }
+    .reel-title h2 { font-size: 18vw; }
+    .panel-title { font-size: clamp(1.75rem, 7.4vw, 3.5rem); }
+    .panel-summary { font-size: 1.1875rem; }
+    .contact-title { font-size: clamp(2.75rem, 11vw, 4.5rem); }
+    .long-link { min-height: 4rem; font-size: 0.8125rem; }
+    .tools-row { font-size: clamp(1.5rem, 7.4cqw, 3.5rem); }
   }
 }
