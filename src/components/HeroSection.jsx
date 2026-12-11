@@ -76,7 +76,7 @@ const HeroSection = ({ onOpenProject }) => (
               </button>
             </li>
           ))}
-          <li>
+          <li className="pad-wide">
             <a
               href={GITHUB}
               target="_blank"

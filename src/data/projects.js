@@ -5,7 +5,7 @@
 // `icon` stands for it in small places (any from https://lucide.dev/icons).
 // `coverPosition` is the part of the cover to keep when it is not 16:9.
 
-import { CalendarDays, FileSearch, Shirt } from 'lucide-react';
+import { CalendarDays, FileSearch, Shirt, Wallet } from 'lucide-react';
 
 import wsCover from '../assets/projects/writing-studio/cover.webp';
 import wsDemo from '../assets/projects/writing-studio/demo.mp4';
@@ -23,6 +23,10 @@ import atHero from '../assets/projects/attira/hero.webp';
 import atProblem from '../assets/projects/attira/problem.webp';
 import atHowItWorks from '../assets/projects/attira/how-it-works.webp';
 import atFeatures from '../assets/projects/attira/features.webp';
+
+import mfDashboard from '../assets/projects/mis-finanzas/dashboard.webp';
+import mfActivity from '../assets/projects/mis-finanzas/activity-and-goals.webp';
+import mfReports from '../assets/projects/mis-finanzas/reports.webp';
 
 export const projects = [
   {
@@ -80,6 +84,24 @@ export const projects = [
       { type: 'image', src: raUpload, alt: 'Upload a resume and choose a target role' },
       { type: 'image', src: raReady, alt: 'Resume uploaded and ready to analyze for a software engineer role' },
       { type: 'image', src: raFeedback, alt: 'Structured feedback with recommendations for the target role' },
+    ],
+  },
+  {
+    id: 'mis-finanzas',
+    title: 'Mis Finanzas',
+    icon: Wallet,
+    summary: 'Personal finance app: your accounts, budgets, savings goals and debts in one place.',
+    description:
+      'Personal finance web app where each person sets up their own accounts, categories, budgets, savings goals and debts. The dashboard shows today’s balance, money in and out, and upcoming recurring payments; reports compare each period with the one before it. Built with Next.js on a Supabase Postgres database, with every user’s data kept separate.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'Supabase'],
+    repository: 'https://github.com/Spidey456/mark-ii',
+    demo: 'https://mark-ii-tau.vercel.app',
+    // Keeps the greeting at the top of the dashboard
+    coverPosition: '50% 0%',
+    media: [
+      { type: 'image', src: mfDashboard, alt: 'Dashboard with the balance, income, expenses and cash flow of the month' },
+      { type: 'image', src: mfActivity, alt: 'Recent activity, monthly budget, savings goals and debts' },
+      { type: 'image', src: mfReports, alt: 'Reports: income and expenses, by category and by source' },
     ],
   },
 ];
